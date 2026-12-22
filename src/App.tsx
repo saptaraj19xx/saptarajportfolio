@@ -1,6 +1,7 @@
 import { HeroSection } from "./sections/HeroSection";
 import { MarqueeSection } from "./sections/MarqueeSection";
 import { VideoShowcaseSection } from "./sections/VideoShowcaseSection";
+import { AILabSection } from "./sections/AILabSection";
 import { AboutSection } from "./sections/AboutSection";
 import { ServicesSection } from "./sections/ServicesSection";
 import { ProjectsSection } from "./sections/ProjectsSection";
@@ -13,6 +14,7 @@ function Portfolio() {
       <HeroSection />
       <MarqueeSection />
       <VideoShowcaseSection />
+      <AILabSection />
       <AboutSection />
       <ServicesSection />
       <ProjectsSection />
