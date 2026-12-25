@@ -464,3 +464,10 @@ body {
     display: none !important;
   }
 }
+
+/* Visible outline for keyboard users. */
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid #d7e2ea;
+  outline-offset: 3px;
+}

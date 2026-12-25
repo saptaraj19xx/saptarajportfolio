@@ -40,7 +40,7 @@ export function ContactSection() {
             transition={{ duration: 0.75 }}
             className="relative"
           >
-            <p className="mb-5 text-xs font-bold uppercase tracking-[0.38em] text-[#52616C]">
+            <p className="mb-5 text-xs font-bold uppercase tracking-[0.38em] text-[#7E8D98]">
               HAVE A PROJECT IN MIND?
             </p>
 
@@ -54,7 +54,7 @@ export function ContactSection() {
             </h2>
 
             <div className="mt-10 grid gap-7 sm:mt-12 sm:gap-10 lg:grid-cols-[1fr_auto] lg:items-end">
-              <p className="max-w-xl text-base font-medium leading-7 text-[#71808C] sm:text-lg">
+              <p className="max-w-xl text-base font-medium leading-7 text-[#98A6B1] sm:text-lg">
                 Looking for graphic design, video editing, UI/UX, branding or
                 creative direction? Let&apos;s turn the idea into something
                 worth remembering.
@@ -84,7 +84,7 @@ export function ContactSection() {
                   rel={link.href.startsWith("http") ? "noopener noreferrer" : undefined}
                   className="group py-6 sm:px-7 sm:py-7 first:sm:pl-0 last:sm:pr-0"
                 >
-                  <p className="mb-3 text-[10px] font-bold uppercase tracking-[0.3em] text-[#52616C]">
+                  <p className="mb-3 text-[10px] font-bold uppercase tracking-[0.3em] text-[#7E8D98]">
                     {link.label}
                   </p>
                   <div className="flex items-center justify-between gap-4">
@@ -93,7 +93,7 @@ export function ContactSection() {
                     </span>
                     <ArrowUpRight
                       size={16}
-                      className="shrink-0 text-[#52616C] transition-all duration-300 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-[#D7E2EA]"
+                      className="shrink-0 text-[#7E8D98] transition-all duration-300 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-[#D7E2EA]"
                     />
                   </div>
                 </a>
@@ -110,11 +110,11 @@ export function ContactSection() {
             SAPTARAJ BORTHAKUR
           </p>
 
-          <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#52616C]">
+          <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#7E8D98]">
             GRAPHIC DESIGN · VIDEO · UI/UX · BRANDING
           </p>
 
-          <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#52616C]">
+          <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#7E8D98]">
             © 2026
           </p>
         </div>

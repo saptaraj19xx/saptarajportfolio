@@ -228,6 +228,14 @@ function VideoModal({
   video: VideoItem;
   onClose: () => void;
 }) {
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [onClose]);
+
   return (
     <div
       className="fixed inset-0 z-[120] flex items-center justify-center bg-[#050505]/90 p-4 backdrop-blur-xl sm:p-8"
@@ -358,7 +366,7 @@ function ProjectModal({
 
           <div className="relative z-10 px-5 pb-7 sm:px-9 sm:pb-10">
             <p className="mb-3 text-[9px] font-medium uppercase tracking-[0.3em] text-[#D7E2EA]/45 sm:text-[10px]">
-              Case study <span className="px-2">—</span> {project.category}
+              Project <span className="px-2">—</span> {project.category}
             </p>
             <h3
               id="project-modal-title"
@@ -373,7 +381,7 @@ function ProjectModal({
         <section className="grid gap-8 border-b border-[#D7E2EA]/10 px-5 py-8 sm:px-9 sm:py-10 lg:grid-cols-[minmax(0,1fr)_260px] lg:gap-14">
           <div>
             <p className="mb-4 text-[9px] font-semibold uppercase tracking-[0.3em] text-[#D7E2EA]/40">
-              The brief / overview
+              Overview
             </p>
             <p className="max-w-3xl text-base leading-[1.85] text-[#D7E2EA]/75 sm:text-lg">
               {project.description || "A selected creative project by Saptaraj."}
@@ -478,7 +486,7 @@ function ProjectModal({
             onClick={onClose}
             className="inline-flex items-center gap-2 text-[9px] font-semibold uppercase tracking-[0.22em] text-[#D7E2EA]/65 transition hover:text-white"
           >
-            Close case study <X size={13} />
+            Close project <X size={13} />
           </button>
         </footer>
       </motion.div>
@@ -1102,7 +1110,7 @@ export function ProjectsSection() {
 
               const count =
                 category === "All"
-                  ? projects.length + VIDEO_COUNT
+                  ? projects.length
                   : category === "Video Editing"
                     ? VIDEO_COUNT
                     : projects.filter(
@@ -1203,9 +1211,6 @@ export function ProjectsSection() {
                 onOpen={setSelected}
                 layout="showcase"
               />
-
-              {/* Video */}
-              <VideoCategoryBlock onOpen={setSelectedVideo} />
             </>
           ) : activeFilter === "Video Editing" ? (
             <VideoCategoryBlock onOpen={setSelectedVideo} />

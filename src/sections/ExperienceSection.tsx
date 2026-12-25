@@ -132,7 +132,7 @@ export function ExperienceSection() {
           transition={{ duration: 0.7 }}
           className="mb-16 sm:mb-28"
         >
-          <p className="mb-5 text-xs font-bold uppercase tracking-[0.38em] text-[#52616C]">
+          <p className="mb-5 text-xs font-bold uppercase tracking-[0.38em] text-[#7E8D98]">
             EXPERIENCE · CREDENTIALS · DIRECTION
           </p>
 
@@ -143,7 +143,7 @@ export function ExperienceSection() {
             EXPERIENCE
           </h2>
 
-          <p className="mt-8 max-w-2xl text-base font-medium leading-7 text-[#71808C] sm:text-lg">
+          <p className="mt-8 max-w-2xl text-base font-medium leading-7 text-[#98A6B1] sm:text-lg">
             A creative practice built across graphic design, video editing,
             motion graphics, UI/UX and AI-assisted creative workflows.
           </p>
@@ -153,14 +153,11 @@ export function ExperienceSection() {
         <div className="mb-28">
           <div className="mb-8 flex items-end justify-between border-b border-[#D7E2EA]/10 pb-5">
             <div>
-              <p className="mb-2 text-[10px] font-bold uppercase tracking-[0.35em] text-[#52616C]">
-                PROFESSIONAL EXPERIENCE
-              </p>
               <h3 className="text-3xl font-black uppercase tracking-tight text-[#D7E2EA] sm:text-5xl">
                 WORK
               </h3>
             </div>
-            <span className="hidden text-xs font-bold uppercase tracking-[0.25em] text-[#52616C] sm:block">
+            <span className="hidden text-xs font-bold uppercase tracking-[0.25em] text-[#7E8D98] sm:block">
               3+ YEARS
             </span>
           </div>
@@ -180,19 +177,19 @@ export function ExperienceSection() {
                 </div>
 
                 <div>
-                  <p className="mb-3 text-[10px] font-bold uppercase tracking-[0.3em] text-[#52616C]">
+                  <p className="mb-3 text-[10px] font-bold uppercase tracking-[0.3em] text-[#7E8D98]">
                     {item.company}
                   </p>
                   <h4 className="max-w-xl text-2xl font-black uppercase leading-tight text-[#D7E2EA] sm:text-4xl">
                     {item.role}
                   </h4>
-                  <p className="mt-4 max-w-2xl text-sm font-medium leading-6 text-[#71808C] sm:text-base">
+                  <p className="mt-4 max-w-2xl text-sm font-medium leading-6 text-[#98A6B1] sm:text-base">
                     {item.description}
                   </p>
                 </div>
 
                 <div>
-                  <p className="mb-5 text-[10px] font-bold uppercase tracking-[0.25em] text-[#52616C]">
+                  <p className="mb-5 text-[10px] font-bold uppercase tracking-[0.25em] text-[#7E8D98]">
                     {item.period}
                   </p>
                   <ul className="space-y-3">
@@ -215,9 +212,6 @@ export function ExperienceSection() {
         {/* Selected projects */}
         <div className="mb-28">
           <div className="mb-8 border-b border-[#D7E2EA]/10 pb-5">
-            <p className="mb-2 text-[10px] font-bold uppercase tracking-[0.35em] text-[#52616C]">
-              SELECTED PROJECTS
-            </p>
             <h3 className="text-3xl font-black uppercase tracking-tight text-[#D7E2EA] sm:text-5xl">
               SELECTED WORK
             </h3>
@@ -237,12 +231,12 @@ export function ExperienceSection() {
                   <p className="text-xl font-black uppercase text-[#D7E2EA] sm:text-2xl">
                     {project.name}
                   </p>
-                  <p className="mt-1 text-[10px] font-bold uppercase tracking-[0.25em] text-[#52616C]">
+                  <p className="mt-1 text-[10px] font-bold uppercase tracking-[0.25em] text-[#7E8D98]">
                     {project.type}
                   </p>
                 </div>
 
-                <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#52616C] sm:text-xs">
+                <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#7E8D98] sm:text-xs">
                   {project.period}
                 </span>
               </div>
@@ -253,9 +247,6 @@ export function ExperienceSection() {
         {/* Education + certifications + tools */}
         <div className="grid gap-16 lg:grid-cols-3">
           <div>
-            <p className="mb-4 text-[10px] font-bold uppercase tracking-[0.35em] text-[#52616C]">
-              EDUCATION
-            </p>
             <h3 className="mb-8 text-3xl font-black uppercase text-[#D7E2EA]">
               EDUCATION
             </h3>
@@ -266,8 +257,8 @@ export function ExperienceSection() {
                   <p className="text-lg font-black uppercase text-[#D7E2EA]">
                     {item.title}
                   </p>
-                  <p className="mt-2 text-sm text-[#71808C]">{item.place}</p>
-                  <p className="mt-2 text-[10px] font-bold uppercase tracking-[0.2em] text-[#52616C]">
+                  <p className="mt-2 text-sm text-[#98A6B1]">{item.place}</p>
+                  <p className="mt-2 text-[10px] font-bold uppercase tracking-[0.2em] text-[#7E8D98]">
                     {item.period}
                   </p>
                 </div>
@@ -276,9 +267,6 @@ export function ExperienceSection() {
           </div>
 
           <div>
-            <p className="mb-4 text-[10px] font-bold uppercase tracking-[0.35em] text-[#52616C]">
-              TRAINING
-            </p>
             <h3 className="mb-8 text-3xl font-black uppercase text-[#D7E2EA]">
               CERTIFICATIONS
             </h3>
@@ -291,7 +279,7 @@ export function ExperienceSection() {
                 >
                   <div className="min-w-0">
                     <p>{item.title}</p>
-                    <p className="mt-1 text-xs text-[#71808C]">
+                    <p className="mt-1 text-xs text-[#98A6B1]">
                       {item.issuer} · {item.detail}
                     </p>
                   </div>
@@ -320,9 +308,6 @@ export function ExperienceSection() {
           </div>
 
           <div>
-            <p className="mb-4 text-[10px] font-bold uppercase tracking-[0.35em] text-[#52616C]">
-              CREATIVE STACK
-            </p>
             <h3 className="mb-8 text-3xl font-black uppercase text-[#D7E2EA]">
               TOOLS
             </h3>
