@@ -341,12 +341,19 @@ export function ExperienceSection() {
         </div>
 
         {/* Resume CTA */}
-        <div className="mt-20 border-t border-[#D7E2EA]/10 pt-10">
+        <div className="mt-20 flex flex-wrap gap-4 border-t border-[#D7E2EA]/10 pt-10">
+          <a
+            href={`${import.meta.env.BASE_URL}Saptaraj-Borthakur-Resume.pdf`}
+            download
+            className="inline-flex items-center gap-3 rounded-full border-2 border-[#D7E2EA] px-7 py-4 text-xs font-black uppercase tracking-[0.2em] text-[#D7E2EA] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#D7E2EA]/10"
+          >
+            <Download size={15} />
+            Download résumé
+          </a>
           <a
             href="#contact"
             className="group inline-flex items-center gap-3 rounded-full border-2 border-[#D7E2EA] bg-[#D7E2EA] px-7 py-4 text-xs font-black uppercase tracking-[0.2em] text-[#08090A] transition-all duration-300 hover:-translate-y-0.5 hover:bg-white hover:border-white"
           >
-            <Download size={15} />
             Discuss a project
             <ArrowUpRight
               size={16}
