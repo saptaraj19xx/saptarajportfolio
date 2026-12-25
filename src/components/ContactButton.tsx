@@ -1,8 +1,12 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 
+// Public by design: this address only accepts messages for the form owner.
+const FORM_ENDPOINT = "https://formspree.io/f/mjyrjyyv";
+
 export function ContactButton({ className = "" }: { className?: string }) {
   const [open, setOpen] = useState(false);
+  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
 
   useEffect(() => {
     if (!open) return;
@@ -20,36 +24,38 @@ export function ContactButton({ className = "" }: { className?: string }) {
     };
   }, [open]);
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    if (status === "sending") return;
 
-    const form = new FormData(event.currentTarget);
-    const firstName = String(form.get("firstName") || "").trim();
-    const lastName = String(form.get("lastName") || "").trim();
-    const email = String(form.get("email") || "").trim();
-    const message = String(form.get("message") || "").trim();
+    const form = event.currentTarget;
+    const data = new FormData(form);
+    const name = `${data.get("firstName") || ""} ${data.get("lastName") || ""}`.trim();
+    data.set("_subject", `Portfolio Inquiry${name ? ` — ${name}` : ""}`);
 
-    const name = `${firstName} ${lastName}`.trim();
-
-    const subject = `Portfolio Inquiry${name ? ` — ${name}` : ""}`;
-    const body = [
-      `Name: ${name || "Not provided"}`,
-      `Email: ${email || "Not provided"}`,
-      "",
-      "Message:",
-      message || "No message provided.",
-    ].join("\n");
-
-    window.location.href =
-      `mailto:borthakursaptaraj@gmail.com?subject=${encodeURIComponent(subject)}` +
-      `&body=${encodeURIComponent(body)}`;
+    setStatus("sending");
+    try {
+      const response = await fetch(FORM_ENDPOINT, {
+        method: "POST",
+        headers: { Accept: "application/json" },
+        body: data,
+      });
+      if (!response.ok) throw new Error(`Form request failed (${response.status})`);
+      form.reset();
+      setStatus("sent");
+    } catch {
+      setStatus("error");
+    }
   };
 
   return (
     <>
       <button
   type="button"
-  onClick={() => setOpen(true)}
+  onClick={() => {
+    if (status !== "sending") setStatus("idle");
+    setOpen(true);
+  }}
   className={`
     group
     inline-flex
@@ -227,10 +233,20 @@ export function ContactButton({ className = "" }: { className?: string }) {
                     />
                   </label>
 
+                  {/* Spam trap: hidden from people, often filled in by bots. */}
+                  <input type="text" name="_gotcha" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
+
+                  <p role="status" className={`mt-4 text-sm leading-6 ${status === "error" ? "text-red-300" : "text-emerald-300"}`}>
+                    {status === "sent" ? "Message sent. Thank you — I'll reply by email." : null}
+                    {status === "error" ? "Your message could not be sent. Please try again, or email me directly." : null}
+                  </p>
+
                   <div className="mt-6 flex flex-wrap gap-4">
                     <button
                       type="submit"
+                      disabled={status === "sending"}
                       className="
+                        disabled:opacity-60
                         inline-flex
                         items-center
                         justify-center
@@ -254,7 +270,7 @@ export function ContactButton({ className = "" }: { className?: string }) {
                         sm:text-sm
                       "
                     >
-                      Send Message
+                      {status === "sending" ? "Sending…" : "Send Message"}
                     </button>
 
                     <button
@@ -262,7 +278,7 @@ export function ContactButton({ className = "" }: { className?: string }) {
                       onClick={() => setOpen(false)}
                       className="rounded-full border border-[#D7E2EA]/15 px-7 py-3.5 text-xs font-semibold uppercase tracking-widest text-[#D7E2EA]/60 transition hover:border-[#D7E2EA]/30 hover:text-[#D7E2EA]"
                     >
-                      Cancel
+                      {status === "sent" ? "Close" : "Cancel"}
                     </button>
                   </div>
                 </form>
