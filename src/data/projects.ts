@@ -279,6 +279,13 @@ const projectConfig: Record<
      UI/UX
   ----------------------------------------------------- */
 
+  "GameBazaar": {
+    name: "GameBazaar — Marketplace App",
+    category: "UI/UX",
+    description:
+      "An in-development marketplace app for gaming products, with a discovery feed, buyer and seller modes, a seller dashboard and in-app chat. Screens show sample data.",
+  },
+
   "LinkedIn Launch": {
     name: "LinkedIn Launch Asset",
     category: "UI/UX",
