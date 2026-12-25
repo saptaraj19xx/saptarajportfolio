@@ -104,9 +104,9 @@ export function AboutSection() {
             className="hero-heading text-center font-black uppercase leading-none tracking-tight"
             style={{ fontSize: "clamp(2.9rem, 12vw, 160px)" }}
           >
-            Hi, I&apos;m
+            About
             <br />
-            Saptaraj.
+            Me.
           </h2>
         </FadeIn>
 

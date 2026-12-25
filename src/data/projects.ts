@@ -260,7 +260,7 @@ const projectConfig: Record<
     name: "RE:FORM — Performance Wear",
     category: "Branding",
     description:
-      "A complete performance sportswear identity, from logo and campaign posters to the FLOW running shoe, packaging system and apparel collection.",
+      "A self-initiated concept project: a performance sportswear identity, from logo and campaign posters to the FLOW running shoe, packaging system and apparel collection.",
   },
 
     /* -----------------------------------------------------
@@ -299,6 +299,24 @@ const projectConfig: Record<
     description:
       "Website hero design concept focused on strong visual hierarchy, clear messaging and an engaging first impression.",
   },
+};
+
+
+/* -------------------------------------------------------
+   READABLE TITLES FOR SINGLE-IMAGE PROJECTS
+------------------------------------------------------- */
+
+const titleOverrides: Record<string, string> = {
+  "DROP THE OIL LOGO_2.webp": "Drop the Oil Challenge — Logo",
+  "Navratri_2.webp": "Navratri — Navadurga Poster",
+  "Poster 6_2.webp": "Shree Ayurveda — Wellness Poster",
+  "Supra X Zenitsu X DemonSlayer_2.webp": "Supra × Demon Slayer — Fan Art",
+  "URBAN CHALLENGE FUND_2.webp": "Urban Challenge Fund — Logo",
+  "national dental commision logo_2.webp": "National Dental Commission — Logo Options",
+  "poster 3_2.webp": "BikeTrend — Promotional Poster",
+  "poster new 9_2.webp": "Yuva Business — Workshop Poster",
+  "zg's hand 1_2.webp": "Zubeen Garg Tribute — Hand & Mic",
+  "zubeendaa 2_2.webp": "Zubeen Garg Tribute — Portrait",
 };
 
 
@@ -438,6 +456,7 @@ Object.entries(files)
     if (!projectFolder) {
 
       const name =
+        titleOverrides[path.split("/").pop() ?? ""] ??
         titleFromFilename(path);
 
       const category =
